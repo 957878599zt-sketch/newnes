@@ -1,0 +1,5 @@
+{
+  "name": "潮猩仓库",
+  "description": "轻量级响应式库存管理系统，包含仪表盘分析、商品管理和出入库跟踪功能。",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="https://lucide.dev/favicon.ico" />
+    <!-- Viewport settings for iPhone Notch/Dynamic Island -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    
+    <!-- iOS PWA Capabilities -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="潮猩仓库" />
+    <meta name="theme-color" content="#F5F5F7" />
+    
+    <!-- Link to Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <!-- Apple Touch Icon (Using a placeholder, replace with your own png if available) -->
+    <link rel="apple-touch-icon" href="https://lucide.dev/favicon.ico" />
+
+    <title>潮猩仓库</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                "SF Pro Display",
+                "SF Pro Text",
+                "-apple-system", 
+                "BlinkMacSystemFont", 
+                "San Francisco", 
+                "Segoe UI", 
+                "Roboto", 
+                "Helvetica Neue", 
+                "sans-serif"
+              ],
+            },
+            colors: {
+              apple: {
+                bg: '#F5F5F7',
+                gray: '#1D1D1F',
+                blue: '#0071e3',
+                card: '#FFFFFF',
+              }
+            },
+            boxShadow: {
+              'apple': '0 4px 24px rgba(0, 0, 0, 0.04)',
+              'apple-hover': '0 8px 32px rgba(0, 0, 0, 0.08)',
+            },
+            screens: {
+              'xs': '375px',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+       body {
+         background-color: #F5F5F7;
+         color: #1D1D1F;
+         -webkit-font-smoothing: antialiased;
+         overscroll-behavior-y: none;
+         /* Ensure body takes full height including safe areas */
+         min-height: 100vh;
+         min-height: 100dvh;
+       }
+       
+       /* Apple-style Scrollbar */
+       ::-webkit-scrollbar {
+         width: 8px;
+         height: 8px;
+       }
+       ::-webkit-scrollbar-track {
+         background: transparent;
+       }
+       ::-webkit-scrollbar-thumb {
+         background: rgba(0, 0, 0, 0.15);
+         border-radius: 10px;
+       }
+       ::-webkit-scrollbar-thumb:hover {
+         background: rgba(0, 0, 0, 0.25);
+       }
+
+       @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+       }
+       @keyframes scaleIn {
+          from { opacity: 0; transform: scale(0.98); }
+          to { opacity: 1; transform: scale(1); }
+       }
+       .animate-fade-in {
+          animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+       }
+       .animate-scale-in {
+          animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+       }
+       
+       /* Glassmorphism utilities */
+       .glass {
+         background: rgba(255, 255, 255, 0.85);
+         backdrop-filter: blur(20px);
+         -webkit-backdrop-filter: blur(20px);
+         border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+       }
+
+       /* Safe Area Utilities */
+       .pt-safe {
+         padding-top: env(safe-area-inset-top);
+       }
+       .pb-safe {
+         padding-bottom: env(safe-area-inset-bottom);
+       }
+       .h-dvh {
+         height: 100dvh;
+       }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react/": "https://esm.sh/react@18.3.1/",
+        "react-dom": "https://esm.sh/react-dom@18.3.1",
+        "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+        "lucide-react": "https://esm.sh/lucide-react@0.344.0",
+        "recharts": "https://esm.sh/recharts@2.12.2"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
